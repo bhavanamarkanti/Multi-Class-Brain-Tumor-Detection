@@ -1,0 +1,185 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block contents %}
+
+<style>
+    .register-wrapper {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 90vh;
+        padding: 3rem 1rem 5rem;
+    }
+
+    .register-card {
+        background: rgba(255, 255, 255, 0.08);
+        backdrop-filter: blur(12px);
+        border: 1px solid rgba(255,255,255,0.15);
+        border-radius: 20px;
+        box-shadow: 0 15px 40px rgba(0,0,0,0.5);
+        padding: 3rem 2.5rem;
+        max-width: 520px;
+        width: 100%;
+        color: white;
+        transition: transform 0.3s ease;
+    }
+
+    .register-card:hover {
+        transform: translateY(-5px);
+    }
+
+    .register-heading {
+        font-size: 2.6rem;
+        font-weight: 700;
+        text-align: center;
+        margin-bottom: 2.5rem;
+        background: linear-gradient(90deg, #4361ee, #7209b7);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        letter-spacing: 1.2px;
+        text-shadow: 0 3px 12px rgba(67,97,238,0.3);
+    }
+
+    .form-label {
+        font-weight: 500;
+        color: var(--text-light);
+        margin-bottom: 0.5rem;
+        display: block;
+        font-size: 0.95rem;
+    }
+
+    .form-control {
+        background: rgba(255,255,255,0.1);
+        border: 1px solid rgba(255,255,255,0.25);
+        color: white;
+        border-radius: 10px;
+        padding: 0.75rem 1.2rem;
+        transition: all 0.3s ease;
+        font-size: 1rem;
+    }
+
+    .form-control:focus {
+        background: rgba(255,255,255,0.15);
+        border-color: #4361ee;
+        box-shadow: 0 0 0 0.25rem rgba(67,97,238,0.25);
+        color: white;
+    }
+
+    .form-control::placeholder {
+        color: rgba(255,255,255,0.5);
+    }
+
+    textarea.form-control {
+        resize: vertical;
+        min-height: 90px;
+    }
+
+    .btn-register {
+        background: linear-gradient(90deg, #4361ee, #3f37c9);
+        border: none;
+        width: 100%;
+        padding: 0.95rem;
+        font-size: 1.15rem;
+        font-weight: 600;
+        border-radius: 50px;
+        margin-top: 2rem;
+        transition: all 0.3s ease;
+    }
+
+    .btn-register:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 12px 30px rgba(67,97,238,0.45);
+        background: linear-gradient(90deg, #3f37c9, #4361ee);
+    }
+
+    .alert {
+        margin-top: 1.5rem;
+        border-radius: 10px;
+        font-size: 0.95rem;
+    }
+
+    .form-row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 1.5rem;
+    }
+
+    @media (max-width: 576px) {
+        .form-row {
+            grid-template-columns: 1fr;
+        }
+    }
+</style>
+
+<div class="register-wrapper">
+    <div class="register-card">
+        <h2 class="register-heading">User Registration</h2>
+
+        {% if messages %}
+            {% for message in messages %}
+                <div class="alert alert-{{ message.tags }} text-center">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        {% endif %}
+
+        <form action="{% url 'UserRegisterForm' %}" method="post">
+            {% csrf_token %}
+
+            <div class="mb-4">
+                <label for="name" class="form-label">Full Name</label>
+                <input type="text" class="form-control" id="name" name="name" maxlength="100" required placeholder="Enter your full name">
+            </div>
+
+            <div class="form-row">
+                <div class="mb-4">
+                    <label for="loginid" class="form-label">Login ID</label>
+                    <input type="text" class="form-control" id="loginid" name="loginid" maxlength="100" required placeholder="Choose a unique Login ID">
+                </div>
+
+                <div class="mb-4">
+                    <label for="password" class="form-label">Password</label>
+                    <input type="password" class="form-control" id="password" name="password" maxlength="100" required placeholder="Create a strong password">
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="mb-4">
+                    <label for="mobile" class="form-label">Mobile Number</label>
+                    <input type="text" class="form-control" id="mobile" name="mobile" maxlength="10" required placeholder="Enter 10-digit mobile number">
+                </div>
+
+                <div class="mb-4">
+                    <label for="email" class="form-label">Email Address</label>
+                    <input type="email" class="form-control" id="email" name="email" maxlength="100" required placeholder="Enter your email">
+                </div>
+            </div>
+
+            <div class="mb-4">
+                <label for="locality" class="form-label">Locality / Area</label>
+                <input type="text" class="form-control" id="locality" name="locality" maxlength="100" placeholder="e.g., Banjara Hills">
+            </div>
+
+            <div class="mb-4">
+                <label for="address" class="form-label">Full Address</label>
+                <textarea class="form-control" id="address" name="address" maxlength="1000" rows="3" placeholder="Enter your complete address"></textarea>
+            </div>
+
+            <div class="form-row">
+                <div class="mb-4">
+                    <label for="city" class="form-label">City</label>
+                    <input type="text" class="form-control" id="city" name="city" maxlength="100" placeholder="e.g., Hyderabad">
+                </div>
+
+                <div class="mb-4">
+                    <label for="state" class="form-label">State</label>
+                    <input type="text" class="form-control" id="state" name="state" maxlength="100" placeholder="e.g., Telangana">
+                </div>
+            </div>
+
+            <button type="submit" class="btn btn-register">Register Account</button>
+        </form>
+    </div>
+</div>
+
+{% endblock %}

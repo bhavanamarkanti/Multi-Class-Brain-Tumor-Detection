@@ -1,0 +1,210 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Admin Login - Multi-Class Brain Tumor Detection{% endblock %}
+
+{% block contents %}
+
+<style>
+    :root {
+        --primary: #4361ee;
+        --primary-dark: #3f37c9;
+        --primary-light: #4299e1;
+        --accent: #38a169;
+        --danger: #e53e3e;
+        --text-light: #e0e0ff;
+        --text-muted: rgba(255,255,255,0.7);
+        --glass: rgba(255, 255, 255, 0.07);
+        --glass-border: rgba(255,255,255,0.15);
+        --shadow: 0 10px 40px rgba(0,0,0,0.40);
+    }
+
+    body {
+        background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+        background-attachment: fixed;
+        color: var(--text-light);
+        min-height: 100vh;
+        align-items: center;
+        justify-content: center;
+        padding: 2rem 1rem;
+    }
+
+    .login-container {
+        background: var(--glass);
+        backdrop-filter: blur(14px);
+        border: 1px solid var(--glass-border);
+        border-radius: 18px;
+        box-shadow: var(--shadow);
+        padding: 3.5rem 3rem;
+        max-width: 420px;
+        width: 100%;
+        color: var(--text-light);
+    }
+
+    .login-header {
+        text-align: center;
+        margin-bottom: 2.5rem;
+    }
+
+    .login-header h2 {
+        font-size: 2.4rem;
+        font-weight: 700;
+        color: white;
+        margin-bottom: 0.5rem;
+        text-shadow: 0 3px 12px rgba(0,0,0,0.6);
+        letter-spacing: 1px;
+    }
+
+    .login-header p {
+        color: var(--text-muted);
+        font-size: 1.1rem;
+    }
+
+    .form-group {
+        margin-bottom: 1.8rem;
+    }
+
+    .form-group label {
+        display: block;
+        margin-bottom: 0.6rem;
+        font-weight: 600;
+        color: white;
+        font-size: 1rem;
+    }
+
+    .form-control {
+        width: 100%;
+        padding: 0.85rem 1.2rem;
+        border: 1px solid rgba(255,255,255,0.2);
+        border-radius: 10px;
+        font-size: 1rem;
+        background: rgba(255,255,255,0.05);
+        color: var(--text-light);
+        transition: all 0.2s ease;
+    }
+
+    .form-control::placeholder {
+        color: rgba(255,255,255,0.5);
+    }
+
+    .form-control:focus {
+        border-color: var(--primary-light);
+        box-shadow: 0 0 0 4px rgba(67,97,238,0.25);
+        outline: none;
+        background: rgba(255,255,255,0.1);
+    }
+
+    .btn {
+        width: 100%;
+        padding: 0.95rem;
+        font-size: 1.1rem;
+        font-weight: 600;
+        border: none;
+        border-radius: 50px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        margin-bottom: 1rem;
+    }
+
+    .btn-primary-custom {
+        background: linear-gradient(90deg, #4361ee, #3f37c9);
+        color: white;
+    }
+
+    .btn-primary-custom:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 12px 30px rgba(67,97,238,0.45);
+        background: linear-gradient(90deg, #3f37c9, #4361ee);
+    }
+
+    .btn-secondary {
+        background: rgba(255,255,255,0.1);
+        color: var(--text-light);
+        border: 1px solid rgba(255,255,255,0.2);
+    }
+
+    .btn-secondary:hover {
+        background: rgba(255,255,255,0.2);
+        transform: translateY(-2px);
+    }
+
+    .messages {
+        margin-bottom: 1.8rem;
+        text-align: center;
+    }
+
+    .message-success {
+        color: var(--accent);
+        font-weight: 600;
+        font-size: 1.1rem;
+    }
+
+    .message-error {
+        color: var(--danger);
+        font-weight: 600;
+        font-size: 1.1rem;
+    }
+
+    .forgot-link {
+        text-align: right;
+        margin-bottom: 1.8rem;
+    }
+
+    .forgot-link a {
+        color: var(--primary-light);
+        text-decoration: none;
+        font-size: 0.95rem;
+        transition: all 0.2s ease;
+    }
+
+    .forgot-link a:hover {
+        text-decoration: underline;
+        color: white;
+    }
+
+    @media (max-width: 576px) {
+        .login-container {
+            padding: 2.5rem 2rem;
+        }
+    }
+</style>
+
+<div class="login-container">
+    <div class="login-header">
+        <h2>Admin Login</h2>
+        <p>Secure access to the Brain Tumor Detection Admin Panel</p>
+    </div>
+
+    {% if messages %}
+        <div class="messages">
+            {% for message in messages %}
+                <div class="{% if message.tags == 'success' %}message-success{% else %}message-error{% endif %}">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        </div>
+    {% endif %}
+
+    <form action="AdminLogincheck" method="POST">
+        {% csrf_token %}
+
+        <div class="form-group">
+            <label for="loginid">Login ID</label>
+            <input type="text" id="loginid" name="loginid" class="form-control" required placeholder="Enter your Login ID" autofocus>
+        </div>
+
+        <div class="form-group">
+            <label for="pswd">Password</label>
+            <input type="password" id="pswd" name="pswd" class="form-control" required placeholder="Enter your password">
+        </div>
+
+        <div class="forgot-link">
+            <a href="#">Forgot password?</a>  <!-- Implement proper reset URL if needed -->
+        </div>
+
+        <button type="submit" class="btn btn-primary-custom">Login</button>
+        <button type="reset" class="btn btn-secondary">Reset</button>
+    </form>
+</div>
+
+{% endblock %}

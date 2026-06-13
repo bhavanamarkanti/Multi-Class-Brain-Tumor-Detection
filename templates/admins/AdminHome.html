@@ -1,0 +1,117 @@
+{% extends 'admins/adminbase.html' %}
+{% load static %}
+
+{% block title %}Dashboard - Admin Panel{% endblock %}
+
+{% block contents %}
+
+<style>
+    .welcome-card {
+        background: rgba(255, 255, 255, 0.07);
+        backdrop-filter: blur(14px);
+        border: 1px solid rgba(255,255,255,0.15);
+        border-radius: 18px;
+        box-shadow: 0 10px 40px rgba(0,0,0,0.40);
+        padding: 3.5rem 3rem;
+        text-align: center;
+        max-width: 900px;
+        margin: 0 auto;
+    }
+
+    .welcome-card h2 {
+        font-size: 2.6rem;
+        font-weight: 700;
+        color: white;
+        margin-bottom: 1.5rem;
+        text-shadow: 0 4px 15px rgba(0,0,0,0.6);
+        letter-spacing: 1px;
+    }
+
+    .welcome-card .description {
+        font-size: 1.15rem;
+        color: var(--text-muted);
+        line-height: 1.8;
+        margin-bottom: 1.8rem;
+        max-width: 720px;
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .highlight {
+        color: var(--primary);
+        font-weight: 600;
+    }
+
+    .features-list {
+        list-style: none;
+        padding: 0;
+        margin: 2rem 0;
+        text-align: left;
+        max-width: 600px;
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .features-list li {
+        font-size: 1.1rem;
+        color: var(--text-light);
+        margin-bottom: 1rem;
+        padding-left: 2rem;
+        position: relative;
+    }
+
+    .features-list li::before {
+        content: "•";
+        color: var(--primary);
+        font-size: 1.8rem;
+        position: absolute;
+        left: 0;
+        top: -4px;
+    }
+
+    .cta-btn {
+        background: linear-gradient(90deg, #4361ee, #3f37c9);
+        border: none;
+        color: white;
+        font-weight: 600;
+        padding: 0.9rem 2.5rem;
+        border-radius: 50px;
+        transition: all 0.3s ease;
+        font-size: 1.1rem;
+        margin-top: 1.5rem;
+        display: inline-block;
+    }
+
+    .cta-btn:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 12px 30px rgba(67,97,238,0.45);
+        background: linear-gradient(90deg, #3f37c9, #4361ee);
+        text-decoration: none;
+    }
+</style>
+
+<div class="welcome-card">
+    <h2>Welcome to the Admin Panel</h2>
+    
+    <p class="description">
+        This intelligent system uses advanced <span class="highlight">deep learning</span> (CNNs) to perform multi-class classification of brain MRI scans, 
+        accurately detecting and distinguishing between major tumor types.
+    </p>
+
+    <p class="description">
+        Designed to assist radiologists and neurologists with fast, reliable, and automated diagnosis — enabling earlier intervention and improved patient outcomes.
+    </p>
+
+    <ul class="features-list">
+        <li>Supports classification of: <strong>Glioma</strong>, <strong>Meningioma</strong>, <strong>Pituitary Tumor</strong>, and <strong>No Tumor</strong></li>
+        <li>Leverages state-of-the-art Convolutional Neural Networks (CNNs)</li>
+        <li>Focuses on medical imaging (MRI) for precise, real-world applicability</li>
+        <li>Promotes early detection and supports confident clinical decision-making</li>
+    </ul>
+
+    <a href="userDetails" class="cta-btn">
+        Manage Registered Users <i class="bi bi-arrow-right ms-2"></i>
+    </a>
+</div>
+
+{% endblock %}

@@ -1,0 +1,271 @@
+{% extends 'users/userbase.html' %}
+{% load static %}
+
+{% block contents %}
+
+<style>
+    :root {
+        --primary: #4361ee;
+        --primary-dark: #3f37c9;
+        --success: #00c853;
+        --dark-bg: rgba(30, 30, 60, 0.85);
+        --glass: rgba(255, 255, 255, 0.07);
+        --text: #e0e0ff;
+        --text-muted: #a0a0d0;
+    }
+
+    .main-content {
+        padding: 2.5rem 2rem;
+        min-height: calc(100vh - 80px);
+    }
+
+    .dashboard-container {
+        max-width: 1300px;
+        margin: 0 auto;
+        background: var(--glass);
+        backdrop-filter: blur(10px);
+        border: 1px solid rgba(255,255,255,0.12);
+        border-radius: 20px;
+        padding: 3rem 2.5rem;
+        box-shadow: 0 15px 40px rgba(0,0,0,0.5);
+        color: var(--text);
+    }
+
+    .dashboard-header {
+        text-align: center;
+        margin-bottom: 3rem;
+    }
+
+    .dashboard-title {
+        font-size: 2.8rem;
+        font-weight: 700;
+        background: linear-gradient(90deg, var(--primary), #00c853);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        margin-bottom: 0.5rem;
+    }
+
+    .subtitle {
+        font-size: 1.15rem;
+        color: var(--text-muted);
+        letter-spacing: 1px;
+    }
+
+    /* Stats Grid */
+    .stats-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+        gap: 1.8rem;
+        margin-bottom: 3.5rem;
+    }
+
+    .stat-card {
+        background: rgba(255,255,255,0.08);
+        border-radius: 16px;
+        padding: 1.8rem;
+        text-align: center;
+        border: 1px solid rgba(255,255,255,0.1);
+        transition: all 0.3s ease;
+    }
+
+    .stat-card:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 15px 35px rgba(0,0,0,0.4);
+    }
+
+    .stat-label {
+        font-size: 0.95rem;
+        color: var(--text-muted);
+        margin-bottom: 0.8rem;
+        font-weight: 500;
+    }
+
+    .stat-value {
+        font-size: 2.4rem;
+        font-weight: 700;
+        color: var(--success);
+        margin-bottom: 0.6rem;
+    }
+
+    .progress-wrapper {
+        background: rgba(0,0,0,0.3);
+        border-radius: 20px;
+        height: 10px;
+        overflow: hidden;
+        margin-top: 0.8rem;
+    }
+
+    .progress-fill {
+        height: 100%;
+        background: linear-gradient(90deg, var(--success), #64dd17);
+        width: 0%;
+        transition: width 1.2s ease-out;
+    }
+
+    /* Epoch Table */
+    .section-title {
+        font-size: 1.8rem;
+        font-weight: 600;
+        margin: 2.5rem 0 1.5rem;
+        color: var(--primary);
+        text-align: center;
+        position: relative;
+    }
+
+    .section-title::after {
+        content: '';
+        width: 80px;
+        height: 3px;
+        background: var(--primary);
+        position: absolute;
+        bottom: -8px;
+        left: 50%;
+        transform: translateX(-50%);
+        border-radius: 3px;
+    }
+
+    .epoch-table {
+        width: 100%;
+        border-collapse: separate;
+        border-spacing: 0;
+        border-radius: 12px;
+        overflow: hidden;
+        background: rgba(255,255,255,0.05);
+        box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+    }
+
+    .epoch-table th,
+    .epoch-table td {
+        padding: 1.2rem 1rem;
+        text-align: center;
+        border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .epoch-table th {
+        background: linear-gradient(90deg, var(--primary), var(--primary-dark));
+        color: white;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+    }
+
+    .epoch-table tbody tr:hover {
+        background: rgba(255,255,255,0.1);
+    }
+
+    .epoch-table td {
+        color: var(--text);
+    }
+
+    .status-complete {
+        color: var(--success);
+        font-weight: 600;
+    }
+
+    .footer-note {
+        text-align: center;
+        margin-top: 4rem;
+        padding-top: 2rem;
+        border-top: 1px solid rgba(255,255,255,0.1);
+        color: var(--text-muted);
+        font-size: 0.95rem;
+    }
+
+    @media (max-width: 992px) {
+        .main-content {
+            padding: 1.5rem;
+        }
+        .dashboard-container {
+            padding: 2rem 1.5rem;
+        }
+    }
+
+    @media (max-width: 576px) {
+        .stats-grid {
+            grid-template-columns: 1fr;
+        }
+        .dashboard-title {
+            font-size: 2.2rem;
+        }
+    }
+</style>
+
+<div class="main-content">
+    <div class="dashboard-container">
+        
+        <div class="dashboard-header">
+            <h1 class="dashboard-title">Brain Tumor Training Report</h1>
+            <p class="subtitle">TensorFlow • Keras • CPU Optimized Training</p>
+        </div>
+
+        <!-- Summary Stats -->
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-label">Final Training Accuracy</div>
+                <div class="stat-value">{{ final_train_acc|floatformat:2 }}%</div>
+                <div class="progress-wrapper">
+                    <div class="progress-fill" style="width: {{ final_train_acc }}%;"></div>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-label">Final Validation Accuracy</div>
+                <div class="stat-value">{{ final_val_acc|floatformat:2 }}%</div>
+                <div class="progress-wrapper">
+                    <div class="progress-fill" style="width: {{ final_val_acc }}%;"></div>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-label">Model Format</div>
+                <div class="stat-value">.h5</div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-label">Training Status</div>
+                <div class="stat-value status-complete">✔ Completed</div>
+            </div>
+        </div>
+
+        <!-- Epoch-wise Table -->
+        <div class="section">
+            <h2 class="section-title">📊 Epoch-wise Performance</h2>
+
+            <table class="epoch-table">
+                <thead>
+                    <tr>
+                        <th>Epoch</th>
+                        <th>Train Accuracy (%)</th>
+                        <th>Val Accuracy (%)</th>
+                        <th>Train Loss</th>
+                        <th>Val Loss</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for row in epoch_data %}
+                    <tr>
+                        <td>{{ row.epoch }}</td>
+                        <td>{{ row.train_acc|floatformat:2 }}</td>
+                        <td>{{ row.val_acc|floatformat:2 }}</td>
+                        <td>{{ row.train_loss|floatformat:4 }}</td>
+                        <td>{{ row.val_loss|floatformat:4 }}</td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="5" style="padding: 2rem; color: var(--text-muted);">
+                            No epoch data available yet.
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+        <div class="footer-note">
+            Deep Learning Project • Multi-Class Brain Tumor Detection • Django + TensorFlow • CPU Only • 2026
+        </div>
+
+    </div>
+</div>
+
+{% endblock %}

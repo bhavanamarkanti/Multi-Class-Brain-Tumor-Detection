@@ -1,0 +1,116 @@
+{% extends 'users/userbase.html' %}
+{% block contents %}
+
+<style>
+    .welcome-hero {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 80vh;
+        text-align: center;
+        padding: 2rem;
+    }
+
+    .welcome-card {
+        background: rgba(255, 255, 255, 0.07);
+        backdrop-filter: blur(12px);
+        border: 1px solid rgba(255,255,255,0.12);
+        border-radius: 20px;
+        padding: 4rem 3rem;
+        max-width: 800px;
+        box-shadow: 0 15px 40px rgba(0,0,0,0.5);
+    }
+
+    .welcome-title {
+        font-size: 3.2rem;
+        font-weight: 700;
+        background: linear-gradient(90deg, #4361ee, #7209b7);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        margin-bottom: 1.8rem;
+        text-shadow: 0 3px 12px rgba(0,0,0,0.4);
+    }
+
+    .welcome-text {
+        font-size: 1.25rem;
+        line-height: 1.8;
+        color: #d0d0ff;
+        margin-bottom: 2.5rem;
+    }
+
+    .btn-start {
+        background: linear-gradient(90deg, #4361ee, #3f37c9);
+        border: none;
+        padding: 0.9rem 2.5rem;
+        font-size: 1.2rem;
+        font-weight: 600;
+        border-radius: 50px;
+        color: white;
+        transition: all 0.3s ease;
+    }
+
+    .btn-start:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 12px 30px rgba(67,97,238,0.4);
+        background: linear-gradient(90deg, #3f37c9, #4361ee);
+    }
+
+    .features {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+        gap: 2rem;
+        margin-top: 4rem;
+    }
+
+    .feature-item {
+        background: rgba(255,255,255,0.06);
+        border-radius: 16px;
+        padding: 2rem;
+        text-align: center;
+        border: 1px solid rgba(255,255,255,0.1);
+        transition: transform 0.3s ease;
+    }
+
+    .feature-item:hover {
+        transform: translateY(-10px);
+    }
+
+    .feature-icon {
+        font-size: 2.8rem;
+        color: #4361ee;
+        margin-bottom: 1rem;
+    }
+</style>
+
+<div class="welcome-hero">
+    <div class="welcome-card">
+        <h1 class="welcome-title">Welcome to Multi-Class Tumor Detection</h1>
+        <p class="welcome-text">
+            Advanced deep learning system for accurate multi-class classification of brain tumors from MRI scans.  
+            Detects: <strong>Glioma</strong>, <strong>Meningioma</strong>, <strong>Pituitary Tumor</strong>, and <strong>No Tumor</strong>.  
+            Designed to assist radiologists and clinicians with fast, reliable, and automated diagnosis.
+        </p>
+
+        <a href="{% url 'predict_brain' %}" class="btn btn-start">Start Prediction →</a>
+
+        <div class="features">
+            <div class="feature-item">
+                <i class="bi bi-brain feature-icon"></i>
+                <h4>Multi-Class CNN</h4>
+                <p>State-of-the-art model trained on diverse MRI datasets</p>
+            </div>
+            <div class="feature-item">
+                <i class="bi bi-lightning-charge feature-icon"></i>
+                <h4>Fast Inference</h4>
+                <p>Instant predictions for clinical support</p>
+            </div>
+            <div class="feature-item">
+                <i class="bi bi-shield-check feature-icon"></i>
+                <h4>High Accuracy</h4>
+                <p>Optimized for real-world medical imaging</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

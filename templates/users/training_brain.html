@@ -1,0 +1,174 @@
+{% extends 'users/userbase.html' %}
+{% block contents %}
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Brain Tumor Classification & Age Estimation</title>
+
+    <style>
+        /* Base reset and typography */
+        body, html {
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f0f4f8;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        /* Main content beside sidebar */
+        .main-content {
+            margin-left: 250px; /* Adjust to your sidebar width */
+            padding: 40px 20px;
+            min-height: 100vh;
+        }
+
+        /* Center container with subtle gradient */
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: linear-gradient(135deg, #ffffff, #f9fcff);
+            padding: 40px;
+            border-radius: 16px;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+            text-align: center;
+            overflow: hidden;
+        }
+
+        h1 {
+            color: #2c3e50;
+            font-size: 2.5em;
+            margin-bottom: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        h2 {
+            color: #34495e;
+            font-size: 1.8em;
+            margin-top: 40px;
+            margin-bottom: 20px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 3px;
+            background-color: #3498db;
+            border-radius: 2px;
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 12px;
+            margin-top: 15px;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        img:hover {
+            transform: scale(1.02);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+        }
+
+        p {
+            font-size: 1.1em;
+            color: #555;
+            margin-top: 15px;
+        }
+
+        .metrics {
+            background: #eff9ff;
+            padding: 25px;
+            border-radius: 12px;
+            margin-top: 30px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+        }
+
+        .metrics p {
+            font-size: 1.2em;
+            font-weight: 600;
+            color: #2c3e50;
+            margin: 0;
+            padding: 15px;
+            background: #ffffff;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.03);
+            transition: background 0.3s ease;
+        }
+
+        .metrics p:hover {
+            background: #f0f4f8;
+        }
+
+        .metrics strong {
+            color: #3498db;
+        }
+
+        /* Responsive design */
+        @media screen and (max-width: 1024px) {
+            .main-content {
+                margin-left: 0;
+                padding: 20px;
+            }
+
+            .container {
+                padding: 30px 20px;
+            }
+        }
+
+        @media screen and (max-width: 768px) {
+            h1 {
+                font-size: 2em;
+            }
+
+            h2 {
+                font-size: 1.5em;
+            }
+
+            .metrics {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="main-content">
+    <div class="container">
+
+        <h1>🧠 Brain Tumor Classification & Age Estimation</h1>
+
+        <h2>Confusion Matrix</h2>
+        <img src="data:image/png;base64,{{ cm_image }}" alt="Confusion Matrix">
+
+        <h2>Age Estimation Distribution</h2>
+        <img src="data:image/png;base64,{{ age_image }}" alt="Age Estimation Distribution">
+
+        <h2>Model Evaluation</h2>
+        <div class="metrics">
+            <p><strong>Classification Accuracy:</strong> {{ classification_accuracy }}</p>
+            <p><strong>Age Estimation MAE:</strong> {{ age_mae }}</p>
+        </div>
+
+    </div>
+</div>
+
+</body>
+</html>
+{% endblock %}

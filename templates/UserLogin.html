@@ -1,0 +1,145 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block contents %}
+
+<style>
+    .login-wrapper {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 80vh;
+        padding: 2rem 1rem;
+    }
+
+    .login-card {
+        background: rgba(255, 255, 255, 0.08);
+        backdrop-filter: blur(12px);
+        border: 1px solid rgba(255,255,255,0.15);
+        border-radius: 20px;
+        box-shadow: 0 15px 40px rgba(0,0,0,0.5);
+        padding: 3rem 2.5rem;
+        max-width: 450px;
+        width: 100%;
+        color: white;
+        transition: transform 0.3s ease;
+    }
+
+    .login-card:hover {
+        transform: translateY(-5px);
+    }
+
+    .login-heading {
+        font-size: 2.5rem;
+        font-weight: 700;
+        text-align: center;
+        margin-bottom: 2rem;
+        background: linear-gradient(90deg, #4361ee, #7209b7);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        letter-spacing: 1px;
+        text-shadow: 0 2px 10px rgba(67,97,238,0.3);
+    }
+
+    .form-label {
+        font-weight: 500;
+        color: var(--text-light);
+        margin-bottom: 0.5rem;
+        display: block;
+    }
+
+    .form-control {
+        background: rgba(255,255,255,0.1);
+        border: 1px solid rgba(255,255,255,0.25);
+        color: white;
+        border-radius: 10px;
+        padding: 0.75rem 1.2rem;
+        transition: all 0.3s ease;
+    }
+
+    .form-control:focus {
+        background: rgba(255,255,255,0.15);
+        border-color: #4361ee;
+        box-shadow: 0 0 0 0.25rem rgba(67,97,238,0.25);
+        color: white;
+    }
+
+    .form-control::placeholder {
+        color: rgba(255,255,255,0.5);
+    }
+
+    .btn-login {
+        background: linear-gradient(90deg, #4361ee, #3f37c9);
+        border: none;
+        width: 100%;
+        padding: 0.9rem;
+        font-size: 1.1rem;
+        font-weight: 600;
+        border-radius: 50px;
+        margin-top: 1.5rem;
+        transition: all 0.3s ease;
+    }
+
+    .btn-login:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 10px 25px rgba(67,97,238,0.4);
+        background: linear-gradient(90deg, #3f37c9, #4361ee);
+    }
+
+    .forgot-link {
+        text-align: center;
+        margin-top: 1.5rem;
+        font-size: 0.95rem;
+    }
+
+    .forgot-link a {
+        color: #4361ee;
+        text-decoration: none;
+        transition: color 0.3s ease;
+    }
+
+    .forgot-link a:hover {
+        color: #7209b7;
+        text-decoration: underline;
+    }
+
+    .alert {
+        margin-top: 1.5rem;
+        border-radius: 10px;
+    }
+</style>
+
+<div class="login-wrapper">
+    <div class="login-card">
+        <h2 class="login-heading">User Login</h2>
+        
+        <form action="{% url 'UserLoginCheck' %}" method="POST">
+            {% csrf_token %}
+            
+            <div class="mb-4">
+                <label for="loginid" class="form-label">Login ID</label>
+                <input type="text" class="form-control" id="loginid" name="loginid" required placeholder="Enter your Login ID" autofocus>
+            </div>
+            
+            <div class="mb-4">
+                <label for="pswd" class="form-label">Password</label>
+                <input type="password" class="form-control" id="pswd" name="pswd" required placeholder="Enter your password">
+            </div>
+
+            <button type="submit" class="btn btn-login">Login to Dashboard</button>
+
+            <div class="forgot-link">
+                <a href="{% url 'forgot_password' %}">Forgot Password?</a>
+            </div>
+
+            {% if messages %}
+                {% for message in messages %}
+                    <div class="alert alert-{{ message.tags }} text-center mt-4">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            {% endif %}
+        </form>
+    </div>
+</div>
+
+{% endblock %}

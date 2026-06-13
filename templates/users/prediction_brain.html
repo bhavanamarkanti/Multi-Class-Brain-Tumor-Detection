@@ -1,0 +1,206 @@
+{% extends 'users/userbase.html' %}
+{% load static %}
+{% block contents %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Brain Age Estimation</title>
+
+    <style>
+        body, html {
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f0f4f8;
+        }
+
+        .main-content {
+            margin-left: 250px;
+            padding: 40px 20px;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 720px;
+            margin: 0 auto;
+            background: white;
+            padding: 45px 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 35px rgba(0, 0, 0, 0.08);
+        }
+
+        h2 {
+            text-align: center;
+            color: #2c3e50;
+            font-size: 2.2em;
+            font-weight: 700;
+            margin-bottom: 35px;
+        }
+
+        /* Upload Section */
+        .upload-area {
+            border: 2px dashed #bdc3c7;
+            border-radius: 15px;
+            padding: 40px 20px;
+            text-align: center;
+            background-color: #f8fbff;
+            transition: all 0.3s ease;
+            margin-bottom: 25px;
+        }
+
+        .upload-area:hover {
+            border-color: #3498db;
+            background-color: #edf7ff;
+        }
+
+        input[type="file"] {
+            display: none;
+        }
+
+        .custom-file-label {
+            background: linear-gradient(135deg, #3498db, #2980b9);
+            color: white;
+            padding: 14px 30px;
+            border-radius: 12px;
+            cursor: pointer;
+            font-weight: 600;
+            display: inline-block;
+            transition: transform 0.2s;
+        }
+
+        .custom-file-label:hover {
+            transform: translateY(-3px);
+        }
+
+        /* Submit Button */
+        .btn-predict {
+            background: linear-gradient(135deg, #e74c3c, #c0392b);
+            color: white;
+            border: none;
+            padding: 14px 40px;
+            font-size: 1.1em;
+            font-weight: bold;
+            border-radius: 12px;
+            cursor: pointer;
+            width: 100%;
+            margin-top: 15px;
+            transition: all 0.3s ease;
+        }
+
+        .btn-predict:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(231, 76, 60, 0.4);
+        }
+
+        /* Results Section */
+        .result-card {
+            background: #f8fdff;
+            border-radius: 16px;
+            padding: 30px;
+            margin-top: 35px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+        }
+
+        .prediction-item {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            margin: 15px 0;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.06);
+            text-align: center;
+        }
+
+        .prediction-item h4 {
+            color: #7f8c8d;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+
+        .prediction-value {
+            font-size: 1.6em;
+            font-weight: 700;
+            color: #2c3e50;
+        }
+
+        .tumor-class {
+            color: #e74c3c;
+            font-size: 1.8em;
+        }
+
+        img {
+            max-width: 100%;
+            border-radius: 15px;
+            margin-top: 20px;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+        }
+
+        /* Responsive */
+        @media (max-width: 992px) {
+            .main-content {
+                margin-left: 0;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .container {
+                padding: 30px 25px;
+            }
+            h2 {
+                font-size: 1.9em;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="main-content">
+    <div class="container">
+        <h2>🧠 Brain Age Estimation</h2>
+
+        <form method="POST" enctype="multipart/form-data">
+            {% csrf_token %}
+
+            <div class="upload-area">
+                <p style="font-size: 1.1em; color: #555; margin-bottom: 20px;">
+                    Upload Brain MRI Scan
+                </p>
+                <label for="image" class="custom-file-label">
+                    Choose Image File
+                </label>
+                <input type="file" name="image" id="image" accept="image/*" required>
+            </div>
+
+            <button type="submit" class="btn-predict">
+                Predict Tumor & Age
+            </button>
+        </form>
+
+        <!-- Results -->
+        {% if predicted_class and predicted_age %}
+        <div class="result-card">
+            <h3 style="text-align:center; margin-bottom:25px; color:#2c3e50;">Prediction Results</h3>
+
+            <div class="prediction-item">
+                <h4>Predicted Tumor Class</h4>
+                <p class="prediction-value tumor-class">{{ predicted_class }}</p>
+            </div>
+
+            <div class="prediction-item">
+                <h4>Estimated Brain Age</h4>
+                <p class="prediction-value">{{ predicted_age }} years</p>
+            </div>
+
+            <h4 style="margin-top: 30px; color: #555;">Uploaded Image</h4>
+            <img src="data:image/png;base64,{{ image_data }}" alt="Uploaded Brain Scan">
+        </div>
+        {% endif %}
+
+    </div>
+</div>
+
+</body>
+</html>
+{% endblock %}
